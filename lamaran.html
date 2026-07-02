@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamaran Kerja — CareerConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <img src="img/logo.png" alt="Logo CareerConnect">
+        <h1>Career<span>Connect</span></h1>
+    </div>
+    <button class="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false">&#9776;</button>
+    <nav>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="lamaran.html" class="active">Lamaran Kerja</a></li>
+            <li><a href="profil.html">Profil</a></li>
+            <li><a href="login.html" class="nav-cta">Masuk / Daftar</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <!-- PAGE TITLE -->
+    <div style="margin-bottom: 32px;">
+        <span class="section-label">📋 Aktivitas Karir</span>
+        <h2 style="font-size:1.8rem; font-weight:900; margin-top:6px;">
+            Pelacak Lamaran Kerja
+        </h2>
+        <p class="text-muted" style="margin-top:6px;">
+            Catat setiap lamaran yang kamu kirim. Pantau status dan lacak perkembangan proses rekrutmen dalam satu tempat.
+        </p>
+    </div>
+
+    <!-- FORM TAMBAH LAMARAN -->
+    <div class="card">
+        <div class="card-title">
+            <div class="icon">✏️</div>
+            Catat Lamaran Baru
+        </div>
+
+        <form id="form-lamaran" novalidate autocomplete="off">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="posisi">Nama Posisi / Jabatan</label>
+                    <input type="text" id="posisi" name="posisi"
+                        placeholder="Contoh: Frontend Developer">
+                    <span class="error-msg" id="posisi-err"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="perusahaan">Nama Perusahaan</label>
+                    <input type="text" id="perusahaan" name="perusahaan"
+                        placeholder="Contoh: PT Teknologi Maju">
+                    <span class="error-msg" id="perusahaan-err"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="lokasi">Lokasi / Kota</label>
+                    <input type="text" id="lokasi" name="lokasi"
+                        placeholder="Contoh: Jakarta Selatan / Remote">
+                    <span class="error-msg" id="lokasi-err"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Melamar</label>
+                    <input type="date" id="tanggal" name="tanggal">
+                    <span class="error-msg" id="tanggal-err"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status Lamaran</label>
+                    <select id="status" name="status">
+                        <option value="">-- Pilih Status --</option>
+                        <option value="Menunggu">⏳ Menunggu</option>
+                        <option value="Proses">🔄 Dalam Proses (Interview/Tes)</option>
+                        <option value="Diterima">✅ Diterima (Offering)</option>
+                        <option value="Ditolak">❌ Ditolak</option>
+                    </select>
+                    <span class="error-msg" id="status-err"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="catatan">Catatan (Opsional)</label>
+                    <input type="text" id="catatan" name="catatan"
+                        placeholder="Contoh: Sudah kirim via LinkedIn, menunggu HR Reply">
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn btn-primary">
+                        💾 Simpan Lamaran
+                    </button>
+                    <span id="form-success"></span>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <!-- DAFTAR RIWAYAT LAMARAN -->
+    <div class="card" id="section-daftar">
+        <div class="card-title" style="justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div class="icon">📂</div>
+                Riwayat Lamaran
+                <span style="background:var(--yellow); color:var(--black);
+                      font-size:0.75rem; font-weight:800; padding:2px 10px;
+                      border-radius:50px;" id="lamaran-count">0</span>
+            </div>
+            <button id="btn-hapus-semua" class="btn btn-sm"
+                style="background:transparent; border:2px solid #ddd;
+                       color:#888; font-weight:700;">
+                🗑 Hapus Semua
+            </button>
+        </div>
+
+        <!-- Legenda status -->
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+            <span class="badge badge-menunggu">⏳ Menunggu</span>
+            <span class="badge badge-proses">🔄 Proses</span>
+            <span class="badge badge-diterima">✅ Diterima</span>
+            <span class="badge badge-ditolak">❌ Ditolak</span>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Posisi / Jabatan</th>
+                        <th>Perusahaan</th>
+                        <th>Lokasi</th>
+                        <th>Tgl Lamar</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-lamaran">
+                    <!-- Diisi otomatis oleh JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TIPS -->
+    <div class="card" style="background:var(--yellow-faint); border-color:var(--yellow);">
+        <div class="card-title">
+            <div class="icon">💡</div>
+            Tips Melacak Lamaran Kerja
+        </div>
+        <p style="font-size:0.88rem; color:var(--mid-gray); line-height:1.7;">
+            Catat setiap lamaran segera setelah mengirim agar tidak ada yang terlewat.
+            Update status secara rutin — jika sudah 2 minggu tanpa kabar, pertimbangkan untuk follow-up.
+            Gunakan kolom catatan untuk menyimpan detail penting seperti nama recruiter, jadwal interview, atau nomor referensi.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    <div class="footer-brand">Career<span>Connect</span> &copy; 2026</div>
+    <p>AI-Powered Career Ecosystem</p>
+    <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="lamaran.html">Lamaran</a>
+        <a href="profil.html">Profil</a>
+        <a href="login.html">Login</a>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
